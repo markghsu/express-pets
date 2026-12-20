@@ -11,7 +11,26 @@ app.get('/', (req: Request, res: Response<Pet[]>): void => {
   res.json(pets)
 })
 
-app.use((req:Request, res:Response<{message: string}>, next: NextFunction):void=> {
+/*
+CHALLENGE: Complete the `/:id` route!
+1. Type req, res, and callback's return value
+2. Pull the `id` from the path params
+3. Find the pet that matches said `id`
+4. Send back said pet with `res.json()`
+       
+Don't worry about non-existent IDs or other TypeScript yet
+*/
+
+app.get('/:id', (req: Request<{id: string}>, res: Response<Pet | {message: string}>)=>{
+  const pet = pets.find((p: Pet) => (p.id === Number(req.params.id)))
+  if(pet) {
+    res.json(pet)
+  } else {
+    res.status(404).json({message: `No pet with id ${req.params.id} found`})
+  }
+})
+
+app.use((req: Request, res: Response<{message: string}>, next: NextFunction):void=> {
   res.status(404).json({message: "No route found"})
 })
 
