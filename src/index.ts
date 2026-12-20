@@ -12,20 +12,37 @@ app.use(cors())
 type PetQueryParams = {
   species?: string
   adopted?: 'true' | 'false'
+  minAge?: string,
+  maxAge?: string
 }
 
 app.get('/', (
   req: Request<{}, unknown, {}, PetQueryParams>,
   res: Response<Pet[]>
 ): void => {
-  const { species, adopted } = req.query
+  const { species, adopted, minAge, maxAge } = req.query
   let filteredPets: Pet[] = pets
+
   if(species) {
     filteredPets = filteredPets.filter((p: Pet) => p.species.toLowerCase() === species.toLowerCase())
   }
+
   if(adopted) {
     filteredPets = filteredPets.filter((p: Pet) => p.adopted === JSON.parse(adopted))
   }
+
+  if (minAge) {
+    filteredPets = filteredPets.filter((p:Pet):boolean=>
+      p.age >= JSON.parse(minAge)
+    )
+  }
+
+  if (maxAge) {
+    filteredPets = filteredPets.filter((p:Pet):boolean=>
+      p.age <= JSON.parse(maxAge)
+    )
+  }
+
   res.json(filteredPets)
 })
 
