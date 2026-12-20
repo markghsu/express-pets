@@ -7,8 +7,14 @@ import type { Pet } from './data/pets'
 const PORT = 8000
 const app:Express = express()
 
-app.get('/', (req: Request, res: Response<Pet[]>): void => {
-  res.json(pets)
+app.get('/', (req: Request<{}, unknown, {}, {species?: string}>, res: Response<Pet[]>): void => {
+  const { species } = req.query
+  if(species) {
+    const filteredPets: Pet[] = pets.filter((p: Pet) => p.species.toLowerCase() === species.toLowerCase())
+    res.json(filteredPets)
+  } else {
+    res.json(pets)
+  }
 })
 
 /*
