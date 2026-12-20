@@ -1,6 +1,6 @@
 type Vaccine = "Rabies" | "Distemper" | "Parvovirus" | "Myxomatosis" | "Feline Distemper"
 
-type Pet = {
+export type Pet = {
   id: number
   name: string
   species: string
