@@ -12,10 +12,12 @@
   "description": "Testing out Express/typescript together",
   "devDependencies": {
     "@tsconfig/node24": "^24.0.6",
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "typescript": "^7.1.2"
   },
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5.3.0"
   }
 }
